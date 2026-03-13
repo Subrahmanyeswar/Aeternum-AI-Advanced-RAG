@@ -1,0 +1,11 @@
+venv/
+venv_new/
+qdrant_db/
+__pycache__/
+*.pyc
+.vscode/
+requirements.txt
+# Optional: exclude large artifacts if needed
+brain/
+docs/
+logo.png
