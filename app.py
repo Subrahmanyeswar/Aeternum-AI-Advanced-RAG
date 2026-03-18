@@ -10,6 +10,7 @@ from fpdf import FPDF
 from PIL import Image
 from qdrant_client import QdrantClient, models
 from flashrank import Ranker, RerankRequest
+import pandas as pd
 
 # ==================== CONFIGURATION ====================
 DOCS_DIR = "docs"
@@ -565,12 +566,16 @@ def generate_report():
     pdf.ln(4)
     
     for i, (chunk_raw, score) in enumerate(zip(trace['chunks'][:3], trace['scores'][:3])):
-        chunk = str(chunk_raw)
+        # Ensure it's treated as a string instance and sliced robustly
+        chunk_val = str(chunk_raw)
+        if len(chunk_val) > 500:
+            chunk_text = chunk_val[0:500] + "..."
+        else:
+            chunk_text = chunk_val
+        safe_chunk = chunk_text.encode('latin-1', 'replace').decode('latin-1')
         pdf.set_font("Arial", 'B', 11)
         pdf.cell(0, 7, txt=f"Chunk {i+1} (Fusion Score: {score:.4f})", ln=True)
         pdf.set_font("Arial", size=9)
-        chunk_text = chunk[:500] + "..." if len(chunk) > 500 else chunk
-        safe_chunk = chunk_text.encode('latin-1', 'replace').decode('latin-1')
         pdf.multi_cell(0, 5, txt=safe_chunk)
         pdf.ln(5)
     
@@ -747,7 +752,6 @@ with st.sidebar:
             st.caption("where k=60 (constant), r(d) = rank of document d in ranking R")
             
             if trace.get('dense_scores') and trace.get('sparse_scores'):
-                import pandas as pd
                 df = pd.DataFrame({
                     'Chunk': [f"#{i+1}" for i in range(min(5, len(trace['dense_scores'])))],
                     'Dense': trace['dense_scores'][:5],

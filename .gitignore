@@ -1,11 +1,98 @@
+# Environment variables — CRITICAL: never commit API keys
+.env
+.env.local
+.env.development
+.env.production
+.env.staging
+.env.*
+!.env.example
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+*.sublime-project
+*.sublime-workspace
+
+# Logs
+*.log
+logs/
+*.logs
+
+# Temporary files
+*.tmp
+*.temp
+tmp/
+temp/
+
+# Python project
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+.eggs/
+parts/
+var/
+sdist/
+develop-eggs/
+.installed.cfg
+lib/
+lib64/
 venv/
 venv_new/
-qdrant_db/
-__pycache__/
-*.pyc
-.vscode/
-requirements.txt
-# Optional: exclude large artifacts if needed
-brain/
-docs/
-logo.png
+venv*/
+env/
+ENV/
+.venv/
+.env/
+virtualenv/
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+*.pyo
+Pipfile.lock
+
+# Database / Storage
+*.db
+*.sqlite
+*.sqlite3
+*.sql.gz
+
+# Generated files / uploads
+uploads/
+generated/
+output/
+*.pdf
+*.xlsx
+*.docx
+
+# Project specific
+docs/*
+!docs/.gitkeep
+qdrant_db/*
+!qdrant_db/.gitkeep
